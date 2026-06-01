@@ -1,0 +1,16 @@
+﻿
+1) The Aims class must be updated to handle any exceptions generated when the play() methods are called. What happens when you don’t update for them to catch?
+=> Nếu  không cập nhật class Aims để bắt  ngoại lệ PlayerException, hệ quả sẽ phụ thuộc vào loại exception đó:
++)Nếu PlayerException là Checked Exception: Chương trình sẽ bị lỗi biên dịch ngay lập tức và IDE không cho phép chạy ứng dụng cho đến khi gặp khối try-catch.
+       +)Nếu PlayerException là Unchecked Exception: Chương trình vẫn chạy được, nhưng khi phát một Media lỗi, chương trình sẽ bị ngắt luồng thực thi , gây đơ giao diện và văng lỗi đỏ ở cửa sổ Console.
+2)Note how the code checks if the Media implements the Playable interface to create a “Play” button. 
+=> Giải thích: Giỏ hàng chứa danh sách chung là Media (gồm cả Book, CD, DVD). Khi click chọn một item, code sẽ dùng instanceof để kiểm tra xem đối tượng đó có thuộc lớp nào triển khai (implements) interface Playable hay không.
+Cơ chế hoạt động:
++)Nếu item là CD hoặc DVD (có implements Playable): Kết quả là true → Nút "Play" hiển thị.
++)Nếu item là Book (không có implements Playable): Kết quả là false → Nút "Play" ẩn đi.
+=> Giúp giao diện thông minh hơn, tránh việc người dùng nhấn nút "Play" vào một cuốn sách gây lỗi chương trình (ClassCastException). Sử dụng tính đa hình (Polymorphism) để code giao diện không phải viết if-else kiểm tra từng loại lớp cụ thể.
+
+
+
+
+
